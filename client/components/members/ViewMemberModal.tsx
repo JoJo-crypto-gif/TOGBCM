@@ -472,10 +472,6 @@ const InfoTab: React.FC<{ member: Member; zones: Zone[]; onOpenIdCard: (m: Membe
                     <span className="text-[9px] font-bold text-indigo-400 uppercase block mb-0.5">Baptism Location / Church</span>
                     <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{member.baptismChurch || 'Not specified'}</span>
                   </div>
-                  <div className="col-span-2 border-t border-indigo-100/30 dark:border-indigo-500/5 pt-2.5">
-                    <span className="text-[9px] font-bold text-indigo-400 uppercase block mb-0.5">Brother's Keeper</span>
-                    <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300">🛡️ {member.brothersKeeper || 'Not assigned'}</span>
-                  </div>
                 </div>
               )}
             </div>

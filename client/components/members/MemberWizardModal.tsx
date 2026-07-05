@@ -342,7 +342,6 @@ const MemberWizardModal: React.FC<MemberWizardModalProps> = ({
                 baptismDate: isBaptized ? (formData.baptismDate || null) : null,
                 baptizedBy: isBaptized ? (formData.baptizedBy || null) : null,
                 baptismChurch: isBaptized ? (formData.baptismChurch || null) : null,
-                brothersKeeper: isBaptized ? (formData.brothersKeeper || null) : null,
                 education: formData.education?.trim() || null,
                 interest: formData.interest?.trim() || null,
             };
@@ -1188,8 +1187,7 @@ const MemberWizardModal: React.FC<MemberWizardModalProps> = ({
                                                 isBaptized: false,
                                                 baptismDate: null,
                                                 baptizedBy: null,
-                                                baptismChurch: null,
-                                                brothersKeeper: null
+                                                baptismChurch: null
                                             })}
                                             className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${formData.isBaptized === false || formData.isBaptized === undefined
                                                     ? 'bg-white text-slate-800 shadow-sm dark:bg-slate-700 dark:text-white'
@@ -1233,16 +1231,6 @@ const MemberWizardModal: React.FC<MemberWizardModalProps> = ({
                                                     className="w-full h-[50px] px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-white placeholder:text-slate-400"
                                                 />
                                             </div>
-                                        </div>
-                                        <div>
-                                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 dark:text-slate-400">Brother's Keeper <span className="text-slate-400 font-normal normal-case text-[11px]">(optional)</span></label>
-                                            <input
-                                                type="text"
-                                                value={formData.brothersKeeper || ''}
-                                                onChange={e => setFormData({ ...formData, brothersKeeper: e.target.value })}
-                                                placeholder="Name of spiritual mentor or accountability partner"
-                                                className="w-full h-[50px] px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none transition-all dark:bg-slate-700 dark:border-slate-600 dark:text-white placeholder:text-slate-400"
-                                            />
                                         </div>
                                     </div>
                                 )}

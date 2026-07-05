@@ -60,7 +60,6 @@ export interface Member {
   baptismDate?: string | null;
   baptizedBy?: string | null;
   baptismChurch?: string | null;
-  brothersKeeper?: string;
   education?: string;
   interest?: string;
 

@@ -459,7 +459,6 @@ export const openMemberDetailsPdf = ({
         ${detail('Assigned Zone', zoneName)}
         ${detail('Date Joined', formatDate(member.joinDate))}
         ${detail('Interest', member.interest)}
-        ${detail("Brother's Keeper", member.brothersKeeper)}
         ${detail('Ex-member Reason', member.exMemberReason)}
       `)}
 
