@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from './AuthContext';
 import { Member, Zone, DashboardStats, MemberStatus, ChurchEvent, EventInstance, AttendanceRecord, Message, ManualMessagePayload, EmailTemplate } from '../types';
 import { apiFetch } from '../utils/api';
@@ -109,11 +109,23 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Pagination & Filter State
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTermRaw] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
   const [zoneFilter, setZoneFilter] = useState('All');
   const [baptizedFilter, setBaptizedFilter] = useState('All');
   const [genderFilter, setGenderFilter] = useState('All');
+
+  // Debounce the search term — only fire API after 350ms of inactivity
+  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const setSearchTerm = useCallback((term: string) => {
+    setSearchTermRaw(term);
+    setPage(1); // reset to first page on new search
+    if (debounceTimer.current) clearTimeout(debounceTimer.current);
+    debounceTimer.current = setTimeout(() => {
+      setDebouncedSearch(term);
+    }, 350);
+  }, []);
   const [pagination, setPagination] = useState<Pagination>({
     total: 0,
     limit: 10,
@@ -189,7 +201,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         offset: offset.toString(),
       });
       
-      if (searchTerm) queryParams.append('search', searchTerm);
+      if (debouncedSearch) queryParams.append('search', debouncedSearch);
       if (statusFilter !== 'All') queryParams.append('status', statusFilter);
       if (zoneFilter !== 'All') queryParams.append('zoneId', zoneFilter);
       if (baptizedFilter !== 'All') queryParams.append('isBaptized', baptizedFilter === 'Baptized' ? 'true' : 'false');
@@ -214,7 +226,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } finally {
       setLoading(false);
     }
-  }, [page, limit, searchTerm, statusFilter, zoneFilter, baptizedFilter, genderFilter]);
+  }, [page, limit, debouncedSearch, statusFilter, zoneFilter, baptizedFilter, genderFilter]);
 
   const fetchAllMembers = useCallback(async (): Promise<Member[]> => {
     try {
