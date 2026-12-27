@@ -79,6 +79,7 @@ export interface DashboardStats {
   activeMembers: number;
   inactiveMembers: number;
   visitorMembers: number;
+  exMembers?: number;
   unbaptizedMembers: number;
   recentGrowth: number; // percentage
   totalMembersTrend?: number;

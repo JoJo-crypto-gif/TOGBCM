@@ -23,7 +23,7 @@ const ZoneDashboard: React.FC<ZoneDashboardProps> = ({ user }) => {
   }, [members, user?.zoneId]);
 
   const memberStats = useMemo(() => ({
-    total:    zoneMembers.length,
+    total:    zoneMembers.filter(m => m.status !== MemberStatus.ExMember).length,
     active:   zoneMembers.filter(m => m.status === MemberStatus.Active).length,
     inactive: zoneMembers.filter(m => m.status === MemberStatus.Inactive).length,
     visitors: zoneMembers.filter(m => m.status === MemberStatus.Visitor).length,

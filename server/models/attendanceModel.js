@@ -398,7 +398,7 @@ const AttendanceModel = {
         SELECT
           z.id,
           z.name,
-          COUNT(DISTINCT m.id)::int AS total_members,
+          COUNT(DISTINCT CASE WHEN m.status IS DISTINCT FROM 'Ex-member' THEN m.id END)::int AS total_members,
           COUNT(DISTINCT CASE
             WHEN a.id IS NOT NULL AND m.status = 'Active' THEN m.id
           END)::int AS active_attendees,

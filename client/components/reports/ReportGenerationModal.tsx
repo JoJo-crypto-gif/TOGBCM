@@ -3,7 +3,8 @@ import { Download, FileText, Users, Calendar, Filter, X } from 'lucide-react';
 import Modal from '../Modal';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
-import { MemberStatus } from '../../types';
+import { apiFetch } from '../../utils/api';
+import { Member } from '../../types';
 import CustomSelect from '../CustomSelect';
 
 const statusOptions = [
@@ -11,6 +12,7 @@ const statusOptions = [
   { value: 'Active', label: 'Active Only' },
   { value: 'Inactive', label: 'Inactive Only' },
   { value: 'Visitor', label: 'Visitors Only' },
+  { value: 'Ex-member', label: 'Ex-members Only' },
 ];
 
 interface ReportGenerationModalProps {
@@ -19,7 +21,7 @@ interface ReportGenerationModalProps {
 }
 
 const ReportGenerationModal: React.FC<ReportGenerationModalProps> = ({ isOpen, onClose }) => {
-  const { members, events, fetchAllInstances, fetchAttendance } = useData();
+  const { events, fetchAllInstances, fetchAttendance } = useData();
   const { error: toastError } = useToast();
   const [reportType, setReportType] = useState<'attendance' | 'members'>('attendance');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
@@ -68,10 +70,17 @@ const ReportGenerationModal: React.FC<ReportGenerationModalProps> = ({ isOpen, o
         filename = `Members_Directory_${new Date().toISOString().split('T')[0]}.csv`;
         csvContent = 'First Name,Last Name,Phone,Email,Status,Role,Zone,Join Date\n';
         
-        const filteredMembers = members.filter(m => {
-            if (memberStatusFilter === 'all') return true;
-            return m.status === memberStatusFilter;
-        });
+        const params = new URLSearchParams({ limit: '10000' });
+        if (memberStatusFilter !== 'all') {
+            params.append('status', memberStatusFilter);
+        }
+
+        const res = await apiFetch(`/api/members?${params.toString()}`);
+        if (!res.ok) {
+            throw new Error('Failed to fetch members for report');
+        }
+        const data = await res.json();
+        const filteredMembers: Member[] = data.success && Array.isArray(data.data) ? data.data : [];
 
         for (const member of filteredMembers) {
             // Find zone name

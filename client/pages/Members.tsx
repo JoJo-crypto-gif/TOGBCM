@@ -268,10 +268,18 @@ const Members: React.FC<MembersProps> = ({ user }) => {
             )}
             
             <div className="flex items-center gap-2 bg-slate-50 p-1 rounded-xl border border-slate-200 dark:bg-slate-800 dark:border-slate-700">
-              {['All', MemberStatus.Active, MemberStatus.Visitor, MemberStatus.Inactive].map(s => (
+              {['All', MemberStatus.Active, MemberStatus.Visitor, MemberStatus.Inactive, MemberStatus.ExMember].map(s => (
                 <button key={s} onClick={() => handleStatusFilterChange(s)}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${activeStatus === s ? 'bg-white text-indigo-600 shadow-sm dark:bg-slate-700 dark:text-white' : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'}`}>
-                  {s}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+                    activeStatus === s 
+                      ? s === MemberStatus.ExMember 
+                        ? 'bg-rose-600 text-white shadow-sm' 
+                        : 'bg-white text-indigo-600 shadow-sm dark:bg-slate-700 dark:text-white' 
+                      : s === MemberStatus.ExMember
+                        ? 'text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300'
+                        : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}>
+                  {s}{s === MemberStatus.ExMember && (stats.exMembers ?? 0) > 0 ? ` (${stats.exMembers})` : ''}
                 </button>
               ))}
             </div>

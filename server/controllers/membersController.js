@@ -91,11 +91,11 @@ const MembersController = {
 
   /**
    * GET /api/members
-   * Query params: search, status, zoneId, limit, offset
+   * Query params: search, status, zoneId, isBaptized, gender, includeEx, limit, offset
    */
   async list(req, res, next) {
     try {
-      const { search, status, zoneId, isBaptized, gender, limit, offset } = req.query;
+      const { search, status, zoneId, isBaptized, gender, includeEx, limit, offset } = req.query;
       const sessionUser = req.session?.user;
       if (sessionUser?.role !== 'admin' && sessionUser?.zoneId) {
         // Enforce their zone ID
@@ -110,6 +110,7 @@ const MembersController = {
         zoneId: effectiveZoneId,
         isBaptized,
         gender,
+        includeEx: includeEx === 'true',
         limit: limit ? parseInt(limit, 10) : 100,
         offset: offset ? parseInt(offset, 10) : 0,
       });

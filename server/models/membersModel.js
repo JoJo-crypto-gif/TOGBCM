@@ -7,7 +7,7 @@ const MembersModel = {
   /**
    * Get all members with optional search and filter.
    */
-  async findAll({ search, status, zoneId, isBaptized, gender, limit = 100, offset = 0 } = {}) {
+  async findAll({ search, status, zoneId, isBaptized, gender, includeEx = false, limit = 100, offset = 0 } = {}) {
     const conditions = [];
     const params = [];
     let paramIndex = 1;
@@ -25,10 +25,12 @@ const MembersModel = {
       paramIndex++;
     }
 
-    if (status) {
+    if (status && status !== 'All') {
       conditions.push(`status = $${paramIndex}`);
       params.push(status);
       paramIndex++;
+    } else if (!includeEx) {
+      conditions.push(`status IS DISTINCT FROM 'Ex-member'`);
     }
 
     if (zoneId) {
@@ -319,13 +321,14 @@ const MembersModel = {
     
     const result = await query(`
       SELECT
-        COUNT(*) as total,
+        COUNT(*) FILTER (WHERE status IS DISTINCT FROM 'Ex-member') as total,
         COUNT(*) FILTER (WHERE status = 'Active') as active,
         COUNT(*) FILTER (WHERE status = 'Inactive') as inactive,
         COUNT(*) FILTER (WHERE status = 'Visitor') as visitor,
-        COUNT(*) FILTER (WHERE is_baptized = false OR is_baptized IS NULL) as unbaptized,
-        COUNT(*) FILTER (WHERE created_at >= CURRENT_DATE - INTERVAL '30 days') as new_total_30d,
-        COUNT(*) FILTER (WHERE created_at >= CURRENT_DATE - INTERVAL '60 days' AND created_at < CURRENT_DATE - INTERVAL '30 days') as new_total_prev_30d,
+        COUNT(*) FILTER (WHERE status = 'Ex-member') as ex_members,
+        COUNT(*) FILTER (WHERE (status IS DISTINCT FROM 'Ex-member') AND (is_baptized = false OR is_baptized IS NULL)) as unbaptized,
+        COUNT(*) FILTER (WHERE (status IS DISTINCT FROM 'Ex-member') AND created_at >= CURRENT_DATE - INTERVAL '30 days') as new_total_30d,
+        COUNT(*) FILTER (WHERE (status IS DISTINCT FROM 'Ex-member') AND created_at >= CURRENT_DATE - INTERVAL '60 days' AND created_at < CURRENT_DATE - INTERVAL '30 days') as new_total_prev_30d,
         COUNT(*) FILTER (WHERE status = 'Active' AND created_at >= CURRENT_DATE - INTERVAL '30 days') as new_active_30d,
         COUNT(*) FILTER (WHERE status = 'Active' AND created_at >= CURRENT_DATE - INTERVAL '60 days' AND created_at < CURRENT_DATE - INTERVAL '30 days') as new_active_prev_30d
       FROM members ${whereClause}
@@ -333,7 +336,8 @@ const MembersModel = {
     
     const discoveryResult = await query(`
       SELECT COALESCE(discovery_source, 'Unknown') as name, COUNT(*)::int as value
-      FROM members ${whereClause}
+      FROM members
+      ${whereClause ? `${whereClause} AND status IS DISTINCT FROM 'Ex-member'` : "WHERE status IS DISTINCT FROM 'Ex-member'"}
       GROUP BY discovery_source
     `, params);
 
@@ -342,7 +346,7 @@ const MembersModel = {
       SELECT COALESCE(z.name, 'Unassigned') as name, COUNT(m.id)::int as count
       FROM members m
       LEFT JOIN zones z ON m.zone_id = z.id
-      ${whereClause.replace('WHERE', 'WHERE m.')}
+      ${whereClause ? `${whereClause.replace('WHERE', 'WHERE m.')} AND m.status IS DISTINCT FROM 'Ex-member'` : "WHERE m.status IS DISTINCT FROM 'Ex-member'"}
       GROUP BY z.name
     `, params);
     
@@ -351,6 +355,7 @@ const MembersModel = {
     const active = parseInt(row.active, 10);
     const inactive = parseInt(row.inactive, 10);
     const visitor = parseInt(row.visitor, 10);
+    const exMembers = parseInt(row.ex_members, 10);
     const unbaptized = parseInt(row.unbaptized, 10);
 
     const newTotal30d = parseInt(row.new_total_30d, 10);
@@ -376,6 +381,7 @@ const MembersModel = {
       active,
       inactive,
       visitor,
+      exMembers,
       unbaptized,
       totalMembersTrend,
       activeMembersTrend,
