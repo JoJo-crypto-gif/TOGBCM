@@ -845,7 +845,7 @@ const AttendanceTab: React.FC<{ member: Member }> = ({ member }) => {
                     padding: '10px 14px',
                   }}
                   labelStyle={{ color: isDark ? '#fff' : '#0f172a', fontWeight: 700 }}
-                  itemStyle={{ color: isDark ? '#2dd4bf' : '#0d9488', fontWeight: 600 }}
+                  itemStyle={{ color: isDark ? '#66b2b2' : '#004c4c', fontWeight: 600 }}
                 />
                 <Bar
                   dataKey="count"
@@ -894,7 +894,7 @@ const AttendanceTab: React.FC<{ member: Member }> = ({ member }) => {
                   allowDecimals={false}
                 />
                 <Tooltip
-                  cursor={{ stroke: '#0d9488', strokeWidth: 1, strokeDasharray: '4 4' }}
+                  cursor={{ stroke: '#004c4c', strokeWidth: 1, strokeDasharray: '4 4' }}
                   contentStyle={{
                     backgroundColor: isDark ? '#1e293b' : '#fff',
                     borderRadius: '12px',
@@ -903,7 +903,7 @@ const AttendanceTab: React.FC<{ member: Member }> = ({ member }) => {
                     padding: '10px 14px',
                   }}
                   labelStyle={{ color: isDark ? '#fff' : '#0f172a', fontWeight: 700 }}
-                  itemStyle={{ color: isDark ? '#2dd4bf' : '#0d9488', fontWeight: 600 }}
+                  itemStyle={{ color: isDark ? '#66b2b2' : '#004c4c', fontWeight: 600 }}
                 />
                 <Area
                   type="monotone"

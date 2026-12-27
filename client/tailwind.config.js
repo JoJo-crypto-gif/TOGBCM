@@ -1,4 +1,16 @@
-import colors from 'tailwindcss/colors';
+const brandTeal = {
+  50: '#eaf3f3',
+  100: '#cce3e3',
+  200: '#99cccc',
+  300: '#66b2b2',
+  400: '#338f8f',
+  500: '#006666',
+  600: '#004c4c',
+  700: '#003b3b',
+  800: '#002f2f',
+  900: '#002424',
+  950: '#001717',
+};
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -11,7 +23,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        indigo: colors.teal,
+        indigo: brandTeal,
+        teal: brandTeal,
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
