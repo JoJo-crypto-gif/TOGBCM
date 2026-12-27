@@ -707,7 +707,7 @@ const Messaging: React.FC<MessagingProps> = ({ user }) => {
                                             <p className="mt-1.5 text-sm font-bold text-slate-850 dark:text-slate-100 line-clamp-1">{recipientLabel}</p>
                                             <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-normal">Updates dynamically based on your filters.</p>
                                         </div>
-                                        <div className="inline-flex h-12 min-w-[72px] flex-col items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 px-3 text-sm font-black text-white shadow-md shadow-indigo-500/20">
+                                        <div className="inline-flex h-12 min-w-[72px] flex-col items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 px-3 text-sm font-black text-white shadow-md shadow-indigo-500/20">
                                             <span className="text-[9px] font-bold opacity-85">TOTAL</span>
                                             <span className="text-base tabular-nums tracking-tight">{displayCount}</span>
                                         </div>
@@ -908,7 +908,7 @@ const Messaging: React.FC<MessagingProps> = ({ user }) => {
                                                onClick={() => applyEmailTemplate(t)}
                                                className="flex w-full items-center gap-3 px-4 py-3 border-b border-slate-50 last:border-0 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-700 text-left transition-colors"
                                              >
-                                               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center dark:from-indigo-900/30 dark:to-violet-900/30">
+                                               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-100 to-teal-200/70 flex items-center justify-center dark:from-teal-900/30 dark:to-teal-800/30">
                                                  <Mail size={14} className="text-indigo-600 dark:text-indigo-400" />
                                                </div>
                                                <div className="min-w-0 flex-1">
@@ -1747,11 +1747,11 @@ const Messaging: React.FC<MessagingProps> = ({ user }) => {
                            {emailTemplates.map(template => {
                              // Assign beautiful visual gradient header based on template name
                              const nameLower = template.name.toLowerCase();
-                             let cardGradient = 'from-indigo-500 to-purple-600 dark:from-indigo-750 dark:to-purple-850';
+                             let cardGradient = 'from-teal-500 to-teal-700 dark:from-teal-700 dark:to-teal-900';
                              let label = 'Announcement';
 
                              if (nameLower.includes('bulletin') || nameLower.includes('weekly')) {
-                               cardGradient = 'from-violet-500 to-indigo-600 dark:from-violet-750 dark:to-indigo-850';
+                               cardGradient = 'from-teal-600 to-cyan-700 dark:from-teal-800 dark:to-cyan-900';
                                label = 'Weekly Bulletin';
                              } else if (nameLower.includes('event') || nameLower.includes('invitation') || nameLower.includes('service') || nameLower.includes('announcement')) {
                                cardGradient = 'from-rose-500 to-orange-500 dark:from-rose-750 dark:to-orange-850';

@@ -503,7 +503,7 @@ const Members: React.FC<MembersProps> = ({ user }) => {
                   <button onClick={() => toggleSelection(member.id)} className={`absolute top-3 left-3 z-10 p-1.5 rounded-lg bg-white/80 backdrop-blur-sm transition-all shadow-sm ${selectedIds.has(member.id) ? 'text-indigo-600 opacity-100' : 'text-slate-400 opacity-0 group-hover:opacity-100'}`}>
                     {selectedIds.has(member.id) ? <CheckSquare size={20} /> : <Square size={20} />}
                   </button>
-                  <div className="h-24 bg-gradient-to-br from-indigo-500 to-purple-600 relative">
+                  <div className="h-24 bg-gradient-to-br from-teal-500 to-teal-700 relative">
                     <div className="absolute top-4 right-4 flex gap-2">
                       <button onClick={() => handleOpenEditModal(member)} className="p-1.5 bg-white/20 backdrop-blur-sm hover:bg-white text-white hover:text-indigo-600 rounded-lg transition-colors"><Edit2 size={14} /></button>
                       <button onClick={() => handleDelete(member.id)} className="p-1.5 bg-white/20 backdrop-blur-sm hover:bg-white text-white hover:text-red-600 rounded-lg transition-colors"><Trash2 size={14} /></button>

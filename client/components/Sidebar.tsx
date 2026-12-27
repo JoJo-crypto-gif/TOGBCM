@@ -245,7 +245,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onLogout, isCollapsed, toggleSidebar,
 
         {/* User Info (Hidden when collapsed) */}
         <div className={`flex items-center gap-3 mb-3 overflow-hidden transition-all duration-500 ${isCollapsed ? 'h-0 opacity-0 mb-0' : 'h-auto opacity-100'}`}>
-          <div className="w-10 h-10 min-w-[2.5rem] rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold shadow-md transform hover:rotate-12 transition-transform">
+          <div className="w-10 h-10 min-w-[2.5rem] rounded-full bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center text-white font-bold shadow-md transform hover:rotate-12 transition-transform">
             {initials}
           </div>
           <div className="whitespace-nowrap">

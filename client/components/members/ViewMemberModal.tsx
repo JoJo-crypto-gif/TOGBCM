@@ -151,7 +151,7 @@ const InfoTab: React.FC<{ member: Member; zones: Zone[]; onOpenIdCard: (m: Membe
       {/* ─── Profile Header (Hero Card) ────────────────────── */}
       <div className="relative overflow-hidden rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/40 p-6 shadow-sm">
         {/* Background Radial Glow */}
-        <div className="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-gradient-to-br from-indigo-500/10 to-purple-500/0 dark:from-indigo-500/5 dark:to-transparent blur-2xl pointer-events-none" />
+        <div className="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-gradient-to-br from-teal-500/10 to-teal-500/0 dark:from-teal-500/5 dark:to-transparent blur-2xl pointer-events-none" />
         
         <div className="relative flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
           {/* Avatar frame */}
@@ -845,7 +845,7 @@ const AttendanceTab: React.FC<{ member: Member }> = ({ member }) => {
                     padding: '10px 14px',
                   }}
                   labelStyle={{ color: isDark ? '#fff' : '#0f172a', fontWeight: 700 }}
-                  itemStyle={{ color: isDark ? '#818cf8' : '#6366f1', fontWeight: 600 }}
+                  itemStyle={{ color: isDark ? '#2dd4bf' : '#0d9488', fontWeight: 600 }}
                 />
                 <Bar
                   dataKey="count"
@@ -894,7 +894,7 @@ const AttendanceTab: React.FC<{ member: Member }> = ({ member }) => {
                   allowDecimals={false}
                 />
                 <Tooltip
-                  cursor={{ stroke: '#6366f1', strokeWidth: 1, strokeDasharray: '4 4' }}
+                  cursor={{ stroke: '#0d9488', strokeWidth: 1, strokeDasharray: '4 4' }}
                   contentStyle={{
                     backgroundColor: isDark ? '#1e293b' : '#fff',
                     borderRadius: '12px',
@@ -903,7 +903,7 @@ const AttendanceTab: React.FC<{ member: Member }> = ({ member }) => {
                     padding: '10px 14px',
                   }}
                   labelStyle={{ color: isDark ? '#fff' : '#0f172a', fontWeight: 700 }}
-                  itemStyle={{ color: isDark ? '#818cf8' : '#6366f1', fontWeight: 600 }}
+                  itemStyle={{ color: isDark ? '#2dd4bf' : '#0d9488', fontWeight: 600 }}
                 />
                 <Area
                   type="monotone"

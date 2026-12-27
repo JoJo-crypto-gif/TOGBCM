@@ -80,15 +80,15 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-purple-50 p-4 sm:p-8 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 transition-all duration-500">
-      <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl shadow-indigo-200/50 w-full max-w-md border border-white relative overflow-hidden animate-enter dark:bg-slate-800 dark:border-slate-700 dark:shadow-none">
-        <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-indigo-500 to-purple-600"></div>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 via-white to-teal-100/60 p-4 sm:p-8 dark:from-slate-900 dark:via-slate-800 dark:to-teal-950 transition-all duration-500">
+      <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl shadow-teal-200/50 w-full max-w-md border border-white relative overflow-hidden animate-enter dark:bg-slate-800 dark:border-slate-700 dark:shadow-none">
+        <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-teal-500 to-teal-700"></div>
         
         <div className="text-center mb-8 sm:mb-10 pt-2">
            <div className="inline-flex items-center justify-center mb-4 sm:mb-6 hover:scale-110 transition-transform duration-500 group">
               <Logo size="lg" className="shadow-2xl shadow-indigo-600/40 rounded-2xl sm:scale-110" />
            </div>
-           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight dark:text-white leading-none">Ecclesia Manager</h1>
+           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight dark:text-white leading-tight">Temple Of Grace Baptist Church</h1>
            <p className="text-slate-500 mt-3 font-medium text-sm sm:text-base dark:text-slate-400">
              {mfaRequired 
                ? `Enter the security code sent to your ${mfaChannel === 'sms' ? 'phone number' : 'email'} (${mfaRecipient}).` 

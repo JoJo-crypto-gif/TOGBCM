@@ -429,7 +429,7 @@ const AuditLogs: React.FC = () => {
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500/10 to-purple-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-xs border border-indigo-500/15">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-teal-500/10 to-teal-600/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-xs border border-indigo-500/15">
                           {log.actor_name ? log.actor_name[0].toUpperCase() : 'S'}
                         </div>
                         <div>

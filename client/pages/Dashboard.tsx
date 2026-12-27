@@ -116,7 +116,7 @@ const Dashboard: React.FC = () => {
 
   const discoveryData = stats.discoveryDistribution || [];
 
-  const COLORS = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#94a3b8'];
+  const COLORS = ['#0d9488', '#2dd4bf', '#ec4899', '#f59e0b', '#0f766e', '#94a3b8'];
   const VIBRANT_COLORS = ['#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#06b6d4', '#f43f5e', '#a855f7'];
 
   const getEngagementColor = (rate: number) => {
@@ -229,9 +229,9 @@ const Dashboard: React.FC = () => {
               <AreaChart data={trendData} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorAttendance" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.6}/>
-                    <stop offset="50%" stopColor="#8b5cf6" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#0d9488" stopOpacity={0.5}/>
+                    <stop offset="50%" stopColor="#2dd4bf" stopOpacity={0.2}/>
+                    <stop offset="95%" stopColor="#0d9488" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="5 5" vertical={false} stroke={isDark ? "#1e293b" : "#f1f5f9"} />
@@ -248,7 +248,7 @@ const Dashboard: React.FC = () => {
                     tick={{fill: isDark ? '#94a3b8' : '#64748b', fontSize: 12, fontWeight: 500}} 
                 />
                 <Tooltip 
-                  cursor={{stroke: '#6366f1', strokeWidth: 1, strokeDasharray: '4 4'}}
+                  cursor={{stroke: '#0d9488', strokeWidth: 1, strokeDasharray: '4 4'}}
                   contentStyle={{
                       backgroundColor: isDark ? '#1e293b' : '#fff', 
                       borderRadius: '12px', 
@@ -257,15 +257,15 @@ const Dashboard: React.FC = () => {
                       padding: '12px 16px',
                   }}
                   labelStyle={{ color: isDark ? '#fff' : '#0f172a', fontWeight: 700, marginBottom: '4px' }}
-                  itemStyle={{ color: isDark ? '#818cf8' : '#6366f1', fontWeight: 600 }}
+                  itemStyle={{ color: isDark ? '#2dd4bf' : '#0d9488', fontWeight: 600 }}
                 />
                 <Area 
                     type="monotone" 
                     dataKey="attendance" 
-                    stroke="#6366f1" 
+                    stroke="#0d9488" 
                     strokeWidth={3}
-                    dot={{ r: 4, fill: '#6366f1', strokeWidth: 2, stroke: '#fff' }}
-                    activeDot={{ r: 6, fill: '#fff', stroke: '#6366f1', strokeWidth: 3 }}
+                    dot={{ r: 4, fill: '#0d9488', strokeWidth: 2, stroke: '#fff' }}
+                    activeDot={{ r: 6, fill: '#fff', stroke: '#0d9488', strokeWidth: 3 }}
                     fillOpacity={1} 
                     fill="url(#colorAttendance)" 
                     animationDuration={1500}
@@ -315,7 +315,7 @@ const Dashboard: React.FC = () => {
                         boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
                     }}
                     labelStyle={{ color: isDark ? '#fff' : '#0f172a', fontWeight: 700 }}
-                    itemStyle={{ color: isDark ? '#818cf8' : '#6366f1', fontWeight: 600 }}
+                    itemStyle={{ color: isDark ? '#2dd4bf' : '#0d9488', fontWeight: 600 }}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -342,7 +342,7 @@ const Dashboard: React.FC = () => {
         {ageTrendData.length > 0 && (
           <div className="lg:col-span-2 bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-100 animate-enter delay-500 dark:bg-slate-900 dark:border-slate-800 group md:hover-3d-card md:preserve-3d">
             <div className="flex items-center gap-3 mb-6 transform transition-transform duration-300 md:group-hover:translate-z-4">
-              <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20">
+              <div className="p-2.5 rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-lg shadow-indigo-500/20">
                 <TrendingUp size={18} />
               </div>
               <div>
@@ -397,11 +397,11 @@ const Dashboard: React.FC = () => {
         {/* Grow Community Card - Design Update */}
         <div className="lg:col-span-1 relative overflow-hidden rounded-3xl animate-enter delay-500 group md:hover-3d-card md:preserve-3d">
             {/* Background Gradient & Pattern */}
-            <div className="absolute inset-0 bg-gradient-to-br from-violet-600 via-indigo-600 to-purple-700 dark:from-violet-900 dark:via-indigo-900 dark:to-purple-950 transition-colors duration-500"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-teal-500 via-teal-600 to-teal-800 dark:from-teal-800 dark:via-teal-900 dark:to-teal-950 transition-colors duration-500"></div>
             
             {/* Decorative Elements */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl transform transition-transform duration-500 group-hover:scale-110"></div>
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-purple-500 opacity-20 rounded-full translate-y-1/3 -translate-x-1/4 blur-2xl"></div>
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-teal-300 opacity-20 rounded-full translate-y-1/3 -translate-x-1/4 blur-2xl"></div>
             
             {/* Geometric Pattern Overlay */}
             <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }}></div>
@@ -465,11 +465,11 @@ const Dashboard: React.FC = () => {
                             boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
                         }}
                         labelStyle={{ color: isDark ? '#fff' : '#0f172a', fontWeight: 700 }}
-                        itemStyle={{ color: isDark ? '#818cf8' : '#6366f1', fontWeight: 600 }}
+                        itemStyle={{ color: isDark ? '#2dd4bf' : '#0d9488', fontWeight: 600 }}
                     />
                     <Bar 
                         dataKey="count" 
-                        fill="#8b5cf6" 
+                        fill="#0d9488" 
                         radius={[0, 4, 4, 0]} 
                         barSize={24}
                         animationDuration={1200}
@@ -519,7 +519,7 @@ const Dashboard: React.FC = () => {
                             boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
                         }}
                         labelStyle={{ color: isDark ? '#fff' : '#0f172a', fontWeight: 700 }}
-                        itemStyle={{ color: isDark ? '#818cf8' : '#6366f1', fontWeight: 600 }}
+                        itemStyle={{ color: isDark ? '#2dd4bf' : '#0d9488', fontWeight: 600 }}
                     />
                   </PieChart>
                 </ResponsiveContainer>

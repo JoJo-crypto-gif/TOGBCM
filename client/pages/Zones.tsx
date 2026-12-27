@@ -224,7 +224,7 @@ const Zones: React.FC = () => {
                 onClick={() => handleOpenViewModal(zone)}
                 className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group dark:bg-slate-900 dark:border-slate-800 dark:hover:shadow-none dark:hover:border-slate-700 cursor-pointer"
             >
-              <div className="p-1 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+              <div className="p-1 bg-gradient-to-r from-teal-500 to-teal-700"></div>
               <div className="p-6">
                 <div className="flex justify-between items-start mb-5">
                   <div className="relative w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shadow-sm dark:bg-indigo-500/10 dark:text-indigo-400 overflow-hidden">
